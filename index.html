@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind 다크모드 설정 -->
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <!-- Noto Sans KR 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- 커스텀 스타일시트 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+  <!-- 스크롤 프로그레스 바 -->
+  <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-emerald-500 z-[60] transition-all duration-100" style="width: 0%"></div>
+  <!-- 헤더 섹션 - 네비게이션 영역 -->
+  <header class="fixed top-0 left-0 w-full bg-white dark:bg-gray-800 shadow-sm z-50 transition-colors duration-300">
+    <nav class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+      <!-- 로고 -->
+      <a href="#" class="text-2xl font-bold text-emerald-600">GD</a>
+      <!-- 데스크탑 메뉴 -->
+      <ul class="hidden md:flex gap-8 items-center">
+        <li><a href="#about" class="text-gray-700 dark:text-gray-300 hover:text-emerald-500 transition-colors">소개</a></li>
+        <li><a href="#projects" class="text-gray-700 dark:text-gray-300 hover:text-emerald-500 transition-colors">프로젝트</a></li>
+        <li><a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-emerald-500 transition-colors">연락처</a></li>
+        <li>
+          <!-- 다크모드 토글 버튼 -->
+          <button id="dark-toggle" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" aria-label="다크모드 전환">
+            <span id="icon-sun" class="hidden dark:block text-lg">&#9728;</span>
+            <span id="icon-moon" class="block dark:hidden text-lg">&#9790;</span>
+          </button>
+        </li>
+      </ul>
+      <!-- 모바일 다크모드 + 햄버거 -->
+      <div class="md:hidden flex items-center gap-3">
+        <button id="dark-toggle-mobile" class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" aria-label="다크모드 전환">
+          <span class="hidden dark:block text-lg">&#9728;</span>
+          <span class="block dark:hidden text-lg">&#9790;</span>
+        </button>
+      <!-- 햄버거 버튼 (모바일) -->
+      <button id="menu-toggle" class="flex flex-col gap-1.5" aria-label="메뉴 열기">
+        <span class="block w-6 h-0.5 bg-gray-700 transition-transform duration-300" id="bar1"></span>
+        <span class="block w-6 h-0.5 bg-gray-700 transition-opacity duration-300" id="bar2"></span>
+        <span class="block w-6 h-0.5 bg-gray-700 transition-transform duration-300" id="bar3"></span>
+      </button>
+      </div>
+    </nav>
+    <!-- 모바일 메뉴 -->
+    <ul id="mobile-menu" class="hidden md:hidden flex-col bg-white dark:bg-gray-800 border-t dark:border-gray-700 px-4 pb-4">
+      <li><a href="#about" class="block py-3 text-gray-700 dark:text-gray-300 hover:text-emerald-500 transition-colors">소개</a></li>
+      <li><a href="#projects" class="block py-3 text-gray-700 dark:text-gray-300 hover:text-emerald-500 transition-colors">프로젝트</a></li>
+      <li><a href="#contact" class="block py-3 text-gray-700 dark:text-gray-300 hover:text-emerald-500 transition-colors">연락처</a></li>
+    </ul>
+  </header>
+
+  <!-- 메인 콘텐츠 영역 -->
+  <main>
+
+    <!-- 자기소개 섹션 -->
+    <section id="about" class="pt-20 pb-20 px-4 bg-gradient-to-b from-emerald-50 to-white dark:from-gray-800 dark:to-gray-900">
+      <div class="max-w-2xl mx-auto text-center">
+        <!-- 프로필 사진 (원형) -->
+        <img
+          src="images/profile.jpg"
+          alt="프로필 사진"
+          class="w-40 h-40 rounded-full object-cover mx-auto mb-6 fade-up"
+        >
+        <!-- 이름 -->
+        <h1 class="text-3xl md:text-4xl font-bold mb-2 fade-up" style="transition-delay: 0.15s">정시월</h1>
+        <!-- 한 줄 소개 -->
+        <p class="text-xl text-gray-500 dark:text-gray-400 mb-6 fade-up" style="transition-delay: 0.3s">
+          <span id="typing-text" class="border-r-2 border-emerald-500 pr-1"></span>
+        </p>
+        <!-- 자기소개 문단 -->
+        <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed fade-up" style="transition-delay: 0.45s">
+          PI,인사,회계를 담당하고 있는 팀장입니다
+        </p>
+      </div>
+    </section>
+
+    <!-- 프로젝트 섹션 -->
+    <section id="projects" class="py-20 px-4 dark:bg-gray-900">
+      <h2 class="text-2xl md:text-3xl font-bold text-center mb-8 fade-up">프로젝트</h2>
+      <!-- 태그 필터 버튼 -->
+      <div id="filter-buttons" class="flex flex-wrap justify-center gap-3 mb-12 fade-up" style="transition-delay: 0.1s">
+        <button class="filter-btn active px-4 py-2 rounded-full text-sm font-medium bg-emerald-600 text-white transition-all duration-300" data-filter="all">전체</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 dark:bg-gray-700 dark:text-gray-300 hover:bg-emerald-600 hover:text-white transition-all duration-300" data-filter="React">React</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 dark:bg-gray-700 dark:text-gray-300 hover:bg-emerald-600 hover:text-white transition-all duration-300" data-filter="API">API</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 dark:bg-gray-700 dark:text-gray-300 hover:bg-emerald-600 hover:text-white transition-all duration-300" data-filter="JavaScript">JavaScript</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-medium bg-gray-200 dark:bg-gray-700 dark:text-gray-300 hover:bg-emerald-600 hover:text-white transition-all duration-300" data-filter="Tailwind">Tailwind</button>
+      </div>
+      <!-- 3열 그리드 컨테이너 (모바일 1열) -->
+      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+
+        <!-- 프로젝트 카드 1 -->
+        <div class="card-gradient fade-up hover:-translate-y-2 transition-all duration-300 project-card" data-tags="React,API,Tailwind" style="transition-delay: 0.1s">
+          <article class="overflow-hidden dark:bg-gray-800">
+            <img src="images/project1.jpg" alt="영화 검색 앱" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">영화 검색 앱</h3>
+              <p class="text-base text-gray-600 dark:text-gray-400 mb-4">TMDB API를 활용한 영화 정보 검색 서비스</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full px-3 py-1">React</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full px-3 py-1">API</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full px-3 py-1">Tailwind</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 프로젝트 카드 2 -->
+        <div class="card-gradient fade-up hover:-translate-y-2 transition-all duration-300 project-card" data-tags="React,API" style="transition-delay: 0.25s">
+          <article class="overflow-hidden dark:bg-gray-800">
+            <img src="images/project2.jpg" alt="날씨 앱" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">날씨 앱</h3>
+              <p class="text-base text-gray-600 dark:text-gray-400 mb-4">실시간 날씨 정보를 보여주는 앱입니다.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full px-3 py-1">React</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full px-3 py-1">API</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 프로젝트 카드 3 -->
+        <div class="card-gradient fade-up hover:-translate-y-2 transition-all duration-300 project-card" data-tags="JavaScript,LocalStorage" style="transition-delay: 0.4s">
+          <article class="overflow-hidden dark:bg-gray-800">
+            <img src="images/project3.jpg" alt="할 일 관리" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-2">할 일 관리</h3>
+              <p class="text-base text-gray-600 dark:text-gray-400 mb-4">할 일을 관리할 수 있는 웹 앱입니다.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full px-3 py-1">JavaScript</span>
+                <span class="bg-emerald-100 dark:bg-emerald-900 text-emerald-700 dark:text-emerald-300 text-sm rounded-full px-3 py-1">LocalStorage</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 연락처 섹션 -->
+    <section id="contact" class="py-20 px-4 bg-gradient-to-b from-white to-emerald-50 dark:from-gray-900 dark:to-gray-800">
+      <h2 class="text-2xl md:text-3xl font-bold text-center mb-12 fade-up">연락처</h2>
+      <form class="max-w-2xl mx-auto flex flex-col gap-6 fade-up" style="transition-delay: 0.15s">
+        <!-- 이름 입력 -->
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">이름 *</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            required
+            placeholder="이름을 입력하세요"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+        </div>
+        <!-- 이메일 입력 -->
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">이메일 *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            placeholder="example@email.com"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+        </div>
+        <!-- 메시지 입력 -->
+        <div>
+          <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">메시지</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="메시지를 입력하세요"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"
+          ></textarea>
+        </div>
+        <!-- 보내기 버튼 -->
+        <button
+          type="submit"
+          class="w-full py-3 bg-emerald-700 text-white font-bold rounded-lg hover:bg-emerald-800 hover:shadow-lg transition-all duration-300 btn-click"
+        >
+          보내기
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- 푸터 섹션 -->
+  <footer>
+  </footer>
+
+  <!-- JavaScript 파일 연결 -->
+  <script src="script.js"></script>
+</body>
+</html>
